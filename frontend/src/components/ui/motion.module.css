@@ -1,0 +1,161 @@
+/* Motion shared by all pages. Colours come from globals.css where they exist there. */
+
+/* ── Tiles ── */
+.rise {
+  /* backwards, not both: a finished animation must not hold dialogs and menus inside the tile */
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--order, 0) * 80ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.tile {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.tile:hover {
+  border-color: var(--color-brand-muted);
+  box-shadow: 0 14px 34px -14px rgb(20 90 64 / 0.22);
+}
+.tile:focus:not(:focus-visible) {
+  outline: none;
+}
+/* Set when a setup step brings the person here */
+.found {
+  animation: found 1.4s ease-out;
+}
+@keyframes found {
+  0%, 60% { box-shadow: 0 0 0 4px var(--color-brand-muted); }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}
+
+.icon {
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tile:hover .icon {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+/* A part that opens in place */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+.reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.revealOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* A tick that draws itself */
+.tick {
+  stroke-dasharray: 1;
+  animation: draw 0.4s 0.1s ease-out both;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Plant ── */
+.stem {
+  stroke-dasharray: 1;
+  animation: draw 1s ease-out both;
+}
+.leaf {
+  transform-origin: 0 0;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.leafActive {
+  transform: scale(1.12) rotate(-4deg);
+}
+.grow {
+  transform-origin: 0 0;
+  animation: grow 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(0.45s + var(--order) * 130ms);
+}
+@keyframes grow {
+  from { transform: scale(0) rotate(35deg); }
+}
+.sway {
+  transform-origin: 170px 300px;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-1.2deg); }
+  to { transform: rotate(1.4deg); }
+}
+
+/* ── Pictures at the top of pages ── */
+.float {
+  animation: float 6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--order, 0) * -1.7s);
+}
+@keyframes float {
+  from { transform: translateY(-4px) rotate(-1deg); }
+  to { transform: translateY(5px) rotate(1.5deg); }
+}
+.drop {
+  animation: drop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation-delay: calc(0.3s + var(--order, 0) * 140ms);
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-46px); }
+}
+.pulseLine {
+  stroke-dasharray: 1;
+  animation: draw 1.6s 0.3s ease-out both;
+}
+
+/* ── Breathing flower: each petal opens as you breathe in ── */
+.petal {
+  transform-origin: 0 0;
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+
+/* ── Scanner ── */
+.scan {
+  animation: scan 2.2s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  from { top: 0; }
+  to { top: calc(100% - 4px); }
+}
+
+/* ── Dose alerts ── */
+.ring {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bell {
+  transform-origin: 50% 10%;
+}
+.tile:hover .bell,
+.ringing {
+  animation: ring 0.9s ease-in-out;
+}
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(16deg); }
+  40% { transform: rotate(-13deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .found, .tick, .stem, .grow, .sway, .ringing, .tile:hover .bell, .float, .drop, .pulseLine, .scan {
+    animation: none;
+  }
+  .petal {
+    transition: none;
+  }
+  .leafActive, .tile:hover .icon {
+    transform: none;
+  }
+}

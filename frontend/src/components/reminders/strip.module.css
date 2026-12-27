@@ -1,0 +1,48 @@
+/* A blister pack: brushed foil with a stamped pattern */
+.foil {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px 7px),
+    linear-gradient(115deg, #e9efec 0%, #d3ded8 28%, #f1f5f3 48%, #d6e0db 72%, #e6edea 100%);
+  box-shadow: inset 0 0 0 1px #c3d0c9, 0 10px 24px -16px rgb(20 90 64 / 0.45);
+}
+
+.glow {
+  transform-origin: 50px 50px;
+  animation: glow 1.8s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.25; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* Pushed through the foil: up, over and away */
+.fly {
+  transform-origin: 50px 50px;
+  animation: fly 0.9s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+  pointer-events: none;
+}
+@keyframes fly {
+  0% { transform: scale(1); }
+  18% { transform: scale(0.88); }
+  45% { transform: translate(10px, -58px) scale(1.25) rotate(120deg); opacity: 1; }
+  100% { transform: translate(34px, 40px) scale(0.6) rotate(320deg); opacity: 0; }
+}
+
+.check {
+  stroke-dasharray: 1;
+  animation: check 0.45s 0.5s ease-out backwards;
+}
+@keyframes check {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .check {
+    animation: none;
+  }
+  .fly {
+    display: none;
+  }
+}

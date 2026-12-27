@@ -1,0 +1,13 @@
+.env
+.venv/
+.file_key
+ayuva.db
+/data/
+assistant/data/model/
+__pycache__/
+.pytest_cache/
+assistant_check.txt
+assistant_gpu_layers.txt
+speed_check.txt
+care/data/care.db*
+medicine_safety/data/safety.db*

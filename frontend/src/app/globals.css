@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── AYUVA Design Tokens ── */
+
+  /* Brand greens */
+  --color-brand: #1a7c5b;
+  --color-brand-dark: #145a40;
+  --color-brand-light: #e8f5f0;
+  --color-brand-muted: #c8e6d8;
+  --color-mint: #d4ede3;
+
+  /* Backgrounds */
+  --color-background: #f8faf9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f6f5;
+  --color-surface-hover: #edf4f0;
+
+  /* Text */
+  --color-text-primary: #0d1f17;
+  --color-text-secondary: #4a6558;
+  --color-text-muted: #617a6d;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #e0ebe5;
+  --color-border-strong: #c8d8d0;
+
+  /* Status */
+  --color-success: #1a7c5b;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-danger-light: #fef2f2;
+  --color-info: #2563eb;
+
+  /* Sidebar */
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-active-bg: #e8f5f0;
+  --color-sidebar-active-text: #1a7c5b;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.08), 0 2px 4px -1px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 30px -5px rgb(0 0 0 / 0.1), 0 4px 10px -3px rgb(0 0 0 / 0.05);
+  --shadow-brand: 0 4px 14px 0 rgb(26 124 91 / 0.25);
+}
+
+/* ── Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Focus ── */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-brand-muted);
+  color: var(--color-brand-dark);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Utility classes ── */
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+.animate-slide-in-right {
+  animation: slideInRight 0.25s ease-out;
+}
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* A new page comes up gently. backwards, so it doesn't hold fixed elements afterwards */
+.animate-page {
+  animation: slideUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* typing dots */
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-brand);
+  display: inline-block;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}

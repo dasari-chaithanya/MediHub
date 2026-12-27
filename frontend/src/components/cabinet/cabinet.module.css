@@ -1,0 +1,40 @@
+/* Shelves behind the medicines. Every row of the grid is one shelf: the pack, the board, then the name. */
+.shelves {
+  --row: 13rem;
+  --board: 8.25rem;
+  grid-auto-rows: var(--row);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 var(--board),
+    #0c4230 var(--board) calc(var(--board) + 0.2rem),
+    #1a7c5b calc(var(--board) + 0.2rem) calc(var(--board) + 0.7rem),
+    rgb(12 66 48 / 0.1) calc(var(--board) + 0.7rem) calc(var(--board) + 1rem),
+    transparent calc(var(--board) + 1rem) var(--row)
+  );
+}
+
+.pack {
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.item:hover .pack {
+  transform: translateY(-6px) rotate(-3deg);
+}
+
+/* Set down on the shelf, one after the other */
+.item {
+  animation: place 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  animation-delay: calc(0.15s + var(--order, 0) * 60ms);
+}
+@keyframes place {
+  from { opacity: 0; transform: translateY(-26px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+  .item:hover .pack {
+    transform: none;
+  }
+}
